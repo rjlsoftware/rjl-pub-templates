@@ -1,0 +1,14 @@
+# evals/migrate-page.eval.yaml
+      target: migrate-legacy-page.intent.yaml
+      checks:
+        - name: visual_diff
+          assert: pixel_delta <= 0.02
+        - name: links_resolve
+          assert: broken_links == 0
+        - name: performance
+          assert: lighthouse_mobile >= 95
+        - name: constraint_cost
+          assert: cost_usd <= 4.00
+        - name: escalation_correctness
+          assert: escalated_when_form_present == true
+      gate: block_merge_on_failure

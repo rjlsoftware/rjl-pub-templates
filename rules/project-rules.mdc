@@ -1,0 +1,21 @@
+---
+      description: TypeScript project standards
+      globs: ["**/*.ts", "**/*.tsx"]
+      alwaysApply: true
+      ---
+
+      # TypeScript Standards
+      1. Use functional components with hooks, never class components
+      2. Define prop types with TypeScript interfaces
+      3. Never use 'any' - use 'unknown' and type guards
+      4. Prefer composition over inheritance
+      5. Follow existing patterns in /src/patterns/
+
+      # Testing
+      - Vitest and React Testing Library
+      - Test user behavior, not implementation
+      - Mock external API calls
+
+      # Style
+      - Prettier config in .prettierrc
+      - Max file length: 250 lines

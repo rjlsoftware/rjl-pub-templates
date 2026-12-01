@@ -1,0 +1,30 @@
+# migrate-legacy-page.intent.yaml  (v1)
+
+      objective:
+        Migrate a legacy page to a static HTML equivalent.
+
+      success_criteria:
+        - Visual diff vs. production within 2% pixel delta
+        - All inbound links resolve (no 404s)
+        - Lighthouse score >= 95 on mobile
+
+      constraints:
+        - Cost ceiling: $4.00 per page
+        - No edits outside /src/migrated/
+        - No new third-party JS
+
+      tool_permissions:
+        - mcp:filesystem (read+write, scoped path)
+        - mcp:playwright (read-only screenshots)
+        - mcp:git (commit, no push)
+
+      escalate_to_human_when:
+        - Original page contains a form
+        - Visual diff exceeds 5%
+        - Tool call retry count > 3
+
+      stop_rule:
+        Abort if cost spend exceeds 1.5x the ceiling
+        or if any tool returns a permission error.
+
+      owner: platform-engineering@

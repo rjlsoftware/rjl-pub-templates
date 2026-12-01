@@ -1,0 +1,16 @@
+// .mcp.json
+      {
+        "mcpServers": {
+          "postgres": {
+            "command": "npx",
+            "args": ["-y", "@modelcontextprotocol/server-postgres"],
+            "env": {
+              "DATABASE_URL": "postgresql://localhost/mydb"
+            }
+          },
+          "playwright": {
+            "command": "npx",
+            "args": ["-y", "@playwright/mcp"]
+          }
+        }
+      }
